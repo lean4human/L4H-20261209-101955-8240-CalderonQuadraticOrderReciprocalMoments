@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-101955-8240-CalderonQuadraticOrderReciprocalMoments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every admissible $\\omega,p$ and integer $k\\ge 1$, define\n$$\nU_{\\omega,k}=\\{x+y\\omega : x,y\\in\\mathbb Z,\\ 1\\le x,y\\le p^k,\\ p\\nmid(x,y)\\},\n\\qquad\nH_{r,\\omega}(k)=\\sum_{z\\in U_{\\omega,k}} z^{-r}.\n$$\n\nThe conjecture asserts that\n$$\nH_{1,\\omega}(k)\\in p^{2k}\\mathcal O_{\\omega,p},\n\\qquad\nH_{2,\\omega}(k)\\in p^k\\mathcal O_{\\omega,p}.\n$$",
+          "title": "Calderon’s Conjecture 6.3 on reciprocal moments in imaginary quadratic orders",
+          "value": "The two bounds give the local reciprocal-moment estimates used in the translated-block argument for the Ljunggren–Jacobsthal congruence over imaginary quadratic orders."
+        },
+        "zh": {
+          "statement": "对每个满足下述条件的 $\\omega,p$ 和每个整数 $k\\ge 1$，定义\n$$\nU_{\\omega,k}=\\{x+y\\omega : x,y\\in\\mathbb Z,\\ 1\\le x,y\\le p^k,\\ p\\nmid(x,y)\\},\n\\qquad\nH_{r,\\omega}(k)=\\sum_{z\\in U_{\\omega,k}} z^{-r}.\n$$\n\n猜想断言\n$$\nH_{1,\\omega}(k)\\in p^{2k}\\mathcal O_{\\omega,p},\n\\qquad\nH_{2,\\omega}(k)\\in p^k\\mathcal O_{\\omega,p}.\n$$",
+          "title": "Calderon 猜想 6.3（虚二次序的倒数矩）",
+          "value": "这两个整除界给出了虚二次序上 Ljunggren–Jacobsthal 同余的平移块论证所需的局部倒数矩估计。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kevin Calderon"
+        ],
+        "locator": "§6.1, Conjecture 6.3, printed and PDF p. 19. Equations (6.1), (6.3), and the definition of the positive block are on p. 18.",
+        "path": "README.md",
+        "prior_credit": "Calderon posed the general-order statement as Conjecture 6.3 and proved the Gaussian case in Lemma 3.1. TrureTuring records CalderonReciprocalMoments.result as a proof of both bounds for all admissible parameters.",
+        "revision": "23eda0cd7df5693c8caecfa2d33bb29173b5a1e8",
+        "sha256": "c2c9eb65389bdb1a27580f615f04e5faa105561e6a0698ccec3b73f594d7f2d4"
+      },
+      "state": "preparing",
+      "target_digest": "baafc2ebaa272dd954946d015d56f011b80bddafc727de1c046dd585735a6861"
+    }
+  }
 }
