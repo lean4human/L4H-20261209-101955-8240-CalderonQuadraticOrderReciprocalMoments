@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The defining order may be nonmaximal over the integers. The source permits it whenever the chosen prime meets the discriminant conditions.",
+      "clause": "quadratic-order-and-generator",
+      "conclusion": "Lean constructs x+yω in the local order from the natural coordinate casts and the chosen class of X. Both moments and their ideals use that same order.",
+      "definitions": "The monic polynomial gives a free rank-two quotient over the p-adic integers with basis 1 and the class of X. Sending X to the chosen root identifies the quotient with the source local order.",
+      "dependencies": "Paper §6.1, equation (6.1) on p. 18 and the subsequent definition of the local order give the model. Lean uses Mathlib p-adic integers and AdjoinRoot.",
+      "hypotheses": "A negative integer discriminant makes the quadratic irreducible over the rationals. The admissible prime conditions also make its reduction irreducible, so evaluation at the chosen local root gives the stated order.",
+      "nonvacuity": "For T=0 and N=1 the root is a Gaussian generator and the order at p=7 is a concrete instance of this construction.",
+      "quantifiers": "The target ranges over all integer pairs T,N. Each pair with negative discriminant supplies an imaginary quadratic algebraic integer by taking a root.",
+      "scope_and_credit": "Calderon's conjecture ranges over the orders with their chosen generator. An isomorphism sending X to either corresponding root transports the coordinate block and each ideal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bound excludes p=5 and all smaller primes. Legendre value 1 and a discriminant divisible by p are excluded by the stated tests.",
+      "clause": "prime-and-discriminant",
+      "conclusion": "At every such prime, the polynomial has irreducible quadratic reduction. This is the local setting for both ideal bounds.",
+      "definitions": "The integer expression T^2−4N gives Δ throughout. Mathlib legendreSym with the prime p takes that integer as its argument.",
+      "dependencies": "The conditions come from equations (6.1) and (6.3) on p. 18. The discriminant test for a quadratic uses that p>5 is odd.",
+      "hypotheses": "Lean explicitly requires p>5, Δ<0, nondivisibility of Δ by p, and Legendre value −1. The Fact binder supplies rational primality.",
+      "nonvacuity": "The triple p=7,T=0,N=1 gives Δ=−4. Its residue is 3, outside the nonzero squares 1,2,4 modulo 7.",
+      "quantifiers": "The outer binder uses a natural p with a witness of primality for every choice of the integer coefficients T and N.",
+      "scope_and_credit": "The prime conditions are those of Calderon's general-order conjecture. The Gaussian condition p≡3 modulo 4 arises by specializing T=0,N=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed scale is k=1. The interval for each coordinate already includes p at that scale.",
+      "clause": "universal-positive-scale",
+      "conclusion": "Each allowed scale carries a conjunction of the first-moment and second-moment bounds with the same p,T,N,k.",
+      "definitions": "Every source integer k≥1 is the cast of a unique positive natural. Natural exponentiation therefore gives the same p^k and p^(2k).",
+      "dependencies": "Conjecture 6.3 on p. 19 supplies the universal scale clause and refers to equations (6.1) and (6.3).",
+      "hypotheses": "The quantifier over k is subject to 1≤k. The admissibility premise concerns the prime and the order and is independent of k.",
+      "nonvacuity": "The Gaussian generator at p=7 provides an admissible order and prime for k=1 and for every larger natural scale.",
+      "quantifiers": "The target binds p, its primality witness, and both integer coefficients universally. Each admissible choice has both bounds at every k≥1.",
+      "scope_and_credit": "Calderon asks for uniformity in the order, generator and scale in §6.1. The Gaussian calculation in Lemma 3.1 accounts for one choice of generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair (p^k,p^k) is removed by the filter. A pair with one coordinate p^k and the other equal to 1 remains.",
+      "clause": "positive-unit-block",
+      "conclusion": "The finite image is exactly Uω,k in the positive representatives, so the reciprocal sums run over the source elements.",
+      "definitions": "The finite image forms the set of order elements x+yω. Coordinates are unique because 1 and the adjoined root form a basis and integer casts into the p-adic integers are injective.",
+      "dependencies": "The displayed block at the foot of p. 18 and its explanation in Table 2 on p. 19 fix the intervals and the simultaneous divisibility test.",
+      "hypotheses": "The filter retains a pair exactly when at least one coordinate is nonzero modulo p. Its image has nonzero residue in the quadratic residue field, hence is a unit.",
+      "nonvacuity": "For any admissible p and positive k the pair (1,1) belongs to the block and gives a unit by residue-field reduction.",
+      "quantifiers": "Both coordinates range independently over the integers from 1 to p^k, represented by naturals on that interval.",
+      "scope_and_credit": "The positive representatives in Calderon's chosen basis determine the summands even at the two upper edges of the block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terms on either included upper edge use the same unit inverse as interior terms, since the other coordinate remains nonzero modulo p.",
+      "clause": "reciprocal-summands",
+      "conclusion": "Lean forms precisely the first and second reciprocal moments in the local order before testing the respective ideal memberships.",
+      "definitions": "For a unit z, Ring.inverse gives the underlying value of the inverse unit. Its square is z to the power −2 in the source notation.",
+      "dependencies": "The display immediately before Conjecture 6.3 on p. 19 defines the moments. Mathlib Ring.inverse agrees with unit inversion on the entire block.",
+      "hypotheses": "The prime hypotheses and the block filter ensure that each summand has a unit denominator. No additional premise about individual denominators is needed.",
+      "nonvacuity": "The nonempty block contains the element at (1,1), whose inverse and inverse square are defined in the local order.",
+      "quantifiers": "The two sums use every member of Uω,k at the universally bound order, prime and scale. The conjecture uses r=1 and r=2.",
+      "scope_and_credit": "The definition in the paper uses an index r. The two declarations instantiate the indices used in Calderon's stated conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the first bound is divisibility by p². At every positive k its exponent is twice the chosen scale.",
+      "clause": "first-moment-ideal",
+      "conclusion": "The first reciprocal moment belongs to p^(2k) times the local order. This is the affirmative first bound in the source.",
+      "definitions": "The singleton-generated ideal in the quotient ring consists of all multiples of the scalar p to the power 2k.",
+      "dependencies": "The first display of Conjecture 6.3 on p. 19 gives this bound. In a commutative ring the span of the singleton generator is its principal ideal.",
+      "hypotheses": "The ambient ring and the elements in H1 are determined by the same order and prime hypotheses as the second membership.",
+      "nonvacuity": "The coefficient basis is free over the p-adic integers, so the p-power ideal is proper for k≥1 and states a genuine divisibility condition.",
+      "quantifiers": "This is the first conjunct for every admissible p,T,N and every k≥1, with the same parameters as the second moment.",
+      "scope_and_credit": "This bound is the extra power of p singled out by Calderon on p. 19 for general orders with the chosen basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the modulus is p. For arbitrary positive k the exponent grows with k exactly as in the paper.",
+      "clause": "second-moment-ideal",
+      "conclusion": "The second reciprocal moment lies in p^k times the local order, completing the stated affirmative conjunction.",
+      "definitions": "The generator is the scalar p to the power k cast into the local order. Membership means that the reciprocal-square sum is a multiple of that generator.",
+      "dependencies": "The second displayed membership in Conjecture 6.3 on p. 19 gives the exponent k. Ideal.span realizes that principal ideal.",
+      "hypotheses": "The admissibility conditions remain in force and the summands are squares of inverses of the same block units.",
+      "nonvacuity": "Reduction of the quotient ring modulo p is a field, so p^k generates a proper ideal for each allowed k.",
+      "quantifiers": "This is the second conjunct for each of the same admissible choices, with the same k that occurs in the first conjunct.",
+      "scope_and_credit": "Calderon's Conjecture 6.3 includes this second bound alongside the first. Conjecture 6.4 draws on them for rectangular coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source includes scale one, both coordinate endpoints, and all generators satisfying (6.1), including the Gaussian case.",
+      "clause": "source-and-affirmative-proposition",
+      "conclusion": "The registered proposition asserts the simultaneous affirmative ideal memberships. The candidate proof declares wishpool_solution for that proposition.",
+      "definitions": "Equation (6.1), equation (6.3), and the block and moment displays supply all objects named in the conjecture on p. 19.",
+      "dependencies": "Kevin Calderon's arXiv:2608.00347v1 supplies the statement and its definitions. The target itself uses Mathlib.",
+      "hypotheses": "The target takes precisely the integer coefficients, prime and scale premises stated on pp. 18–19. Lemma 3.1 supplies context for the Gaussian case.",
+      "nonvacuity": "The admissible Gaussian example at p=7 witnesses the premise and gives 48 block elements at k=1.",
+      "quantifiers": "The source pointer identifies the full positive-scale universal statement with both bounds in §6.1 of the specified version.",
+      "scope_and_credit": "Calderon posed the general conjecture and proved its Gaussian special case in Lemma 3.1. The TrureTuring dossier separately credits its general formal theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "caf41b539464f8dc3a774d0523f6706e784c7a74b7a82b1dcd78c168780b680b",
+  "repository": "lean4human/L4H-20261209-101955-8240-CalderonQuadraticOrderReciprocalMoments",
+  "reviewer_operation": "site-review-h9H7HNRq-FFmfZ3u64TIiCX_8JLbzq1GU1RIM17qp2Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The preprint gives the chosen order and admissible prime in §6.1 on p. 18, the complete positive block at the foot of p. 18, and the reciprocal sums and two ideal memberships in Conjecture 6.3 on p. 19. The frozen README and Lean account for the generator, every admissible prime and integer coefficient pair, every positive scale, both coordinate endpoints, the simultaneous divisibility test, and both conclusion exponents. The Gaussian lemma and the subsequent rectangular congruences have their own statements.",
+  "source_digest": "c2c9eb65389bdb1a27580f615f04e5faa105561e6a0698ccec3b73f594d7f2d4",
+  "target_id": "proposition"
+}

@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\omega$ be an imaginary quadratic algebraic integer satisfying $\\omega^2-T\\omega+N=0$ for $T,N\\in\\mathbb Z$ and $\\Delta=T^2-4N<0$.",
+      "id": "quadratic-order-and-generator",
+      "lean_fragment": "abbrev calderonMomentRing (p : ℕ) [Fact p.Prime] (T N : ℤ) :=\n  AdjoinRoot (X ^ 2 - C (T : ℤ_[p]) * X + C (N : ℤ_[p]))\n\nnoncomputable def calderonMomentElement (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (x y : ℕ) : calderonMomentRing p T N :=\n  (x : calderonMomentRing p T N) + (y : calderonMomentRing p T N) *\n    AdjoinRoot.root (X ^ 2 - C (T : ℤ_[p]) * X + C (N : ℤ_[p]))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ be a rational prime with $p>5$, $p\\nmid\\Delta$ and $\\left(\\frac{\\Delta}{p}\\right)=-1$ (the Legendre symbol).",
+      "id": "prime-and-discriminant",
+      "lean_fragment": "def calderonMomentAdmissible (p : ℕ) [Fact p.Prime] (T N : ℤ) : Prop :=\n  5 < p ∧ T ^ 2 - 4 * N < 0 ∧\n    ¬ (p : ℤ) ∣ T ^ 2 - 4 * N ∧ legendreSym p (T ^ 2 - 4 * N) = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every admissible $\\omega,p$ and integer $k\\ge 1$, define",
+      "id": "universal-positive-scale",
+      "lean_fragment": "  ∀ (p : ℕ) (hp : Fact p.Prime) (T N : ℤ),\n    @calderonMomentAdmissible p hp T N → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_{\\omega,k}=\\{x+y\\omega : x,y\\in\\mathbb Z,\\ 1\\le x,y\\le p^k,\\ p\\nmid(x,y)\\}",
+      "id": "positive-unit-block",
+      "lean_fragment": "  exact ((Finset.Icc 1 (p ^ k) ×ˢ Finset.Icc 1 (p ^ k)).filter\n    (fun z => ¬ (p ∣ z.1 ∧ p ∣ z.2))).image\n      (fun z => calderonMomentElement p T N z.1 z.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_{r,\\omega}(k)=\\sum_{z\\in U_{\\omega,k}} z^{-r}.",
+      "id": "reciprocal-summands",
+      "lean_fragment": "noncomputable def calderonMomentH1 (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (k : ℕ) : calderonMomentRing p T N :=\n  ∑ z ∈ calderonMomentUnits p T N k, Ring.inverse z\n\nnoncomputable def calderonMomentH2 (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (k : ℕ) : calderonMomentRing p T N :=\n  ∑ z ∈ calderonMomentUnits p T N k, (Ring.inverse z) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_{1,\\omega}(k)\\in p^{2k}\\mathcal O_{\\omega,p}",
+      "id": "first-moment-ideal",
+      "lean_fragment": "@calderonMomentH1 p hp T N k ∈ Ideal.span {((p : @calderonMomentRing p hp T N) ^ (2 * k))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_{2,\\omega}(k)\\in p^k\\mathcal O_{\\omega,p}",
+      "id": "second-moment-ideal",
+      "lean_fragment": "@calderonMomentH2 p hp T N k ∈ Ideal.span {((p : @calderonMomentRing p hp T N) ^ k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "§6.1, Conjecture 6.3, printed and PDF p. 19. Equations (6.1), (6.3), and the definition of the positive block are on p. 18.",
+      "id": "source-and-affirmative-proposition",
+      "lean_fragment": "/-- Kevin Calderon, arXiv:2608.00347v1, Conjecture 6.3. -/\ndef wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-23eda0cd7df5693c8caecfa2d33bb29173b5a1e8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target retains the chosen generator, the closed positive coordinate block, the inert prime conditions and both ideal memberships at every positive scale.",
+      "credit": "Kevin Calderon posed Conjecture 6.3 in §6.1 of arXiv:2608.00347v1 and proved the Gaussian special case in Lemma 3.1. The TrureTuring dossier records CalderonReciprocalMoments.result for the general statement.",
+      "motivation": "These two reciprocal-moment estimates are the premise of the translated-block argument proposed for extending the Gaussian Ljunggren–Jacobsthal congruence to admissible imaginary quadratic orders.",
+      "statement": "For every admissible $\\omega,p$ and integer $k\\ge 1$, define\n$$\nU_{\\omega,k}=\\{x+y\\omega : x,y\\in\\mathbb Z,\\ 1\\le x,y\\le p^k,\\ p\\nmid(x,y)\\},\n\\qquad\nH_{r,\\omega}(k)=\\sum_{z\\in U_{\\omega,k}} z^{-r}.\n$$\n\nThe conjecture asserts that\n$$\nH_{1,\\omega}(k)\\in p^{2k}\\mathcal O_{\\omega,p},\n\\qquad\nH_{2,\\omega}(k)\\in p^k\\mathcal O_{\\omega,p}.\n$$",
+      "title": "Calderon’s Conjecture 6.3 on reciprocal moments in imaginary quadratic orders"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留原文选定的生成元、闭区间正坐标块、惰性素数条件，以及每个正尺度下的两项主理想归属。",
+      "credit": "Kevin Calderon 在 arXiv:2608.00347v1 第 6.1 节提出猜想 6.3，并在引理 3.1 证明高斯特例。TrureTuring 题源档案将一般结论的形式化证明登记为 CalderonReciprocalMoments.result。",
+      "motivation": "这两个倒数矩的整除界为高斯 Ljunggren–Jacobsthal 同余推广到虚二次序时的平移块论证提供局部估计。",
+      "statement": "对每个满足下述条件的 $\\omega,p$ 和每个整数 $k\\ge 1$，定义\n$$\nU_{\\omega,k}=\\{x+y\\omega : x,y\\in\\mathbb Z,\\ 1\\le x,y\\le p^k,\\ p\\nmid(x,y)\\},\n\\qquad\nH_{r,\\omega}(k)=\\sum_{z\\in U_{\\omega,k}} z^{-r}.\n$$\n\n猜想断言\n$$\nH_{1,\\omega}(k)\\in p^{2k}\\mathcal O_{\\omega,p},\n\\qquad\nH_{2,\\omega}(k)\\in p^k\\mathcal O_{\\omega,p}.\n$$",
+      "title": "Calderon 猜想 6.3（虚二次序的倒数矩）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-101955-8240-CalderonQuadraticOrderReciprocalMoments",
+  "review_scope": {
+    "boundary_cases": "The first scale is k=1. At every scale both endpoints 1 and p^k are included in each interval. A single endpoint p^k is allowed if the other coordinate is prime to p, while simultaneous divisibility removes the corner with both coordinates p^k.",
+    "correspondence": {
+      "conclusion": "The first reciprocal moment belongs to the principal ideal generated by p^(2k), and the second belongs to the one generated by p^k in the same local order.",
+      "correspondence": "Sending the class of X to ω identifies the basis, coordinate lifts, finite set and ring operations. Irreducible reduction guarantees that each retained summand uses an actual unit inverse. Each singleton ideal represents exactly the displayed modulus.",
+      "definitions": "AdjoinRoot for the monic polynomial X²−TX+N models the p-adic order with the chosen generator. The finite image of the filtered square gives the positive unit representatives, whose inverse values give the two moments.",
+      "hypotheses": "The coefficients T,N are arbitrary integers with negative discriminant. The prime p exceeds 5, does not divide the discriminant and has Legendre symbol −1 at the discriminant. The scale k is any integer at least 1.",
+      "reviewer": "site-review-h9H7HNRq-FFmfZ3u64TIiCX_8JLbzq1GU1RIM17qp2Q",
+      "scope": "The affirmative proposition is Conjecture 6.3 in full. Lemma 3.1 proves its Gaussian specialization, and Conjectures 6.4 and 6.5 concern separate rectangular-coefficient assertions.",
+      "source_statement": "Kevin Calderon's Conjecture 6.3 on p. 19 of arXiv:2608.00347v1 asks for two simultaneous reciprocal-moment bounds under the definitions and prime conditions on pp. 18–19."
+    },
+    "dependencies": "The mathematical correspondence uses §6.1, equations (6.1) and (6.3), the positive representative block and the reciprocal-moment display. The target uses Mathlib for p-adic integers, adjoined roots, prime symbols, finite sums and ideals.",
+    "domains": "The variables are a positive rational prime represented by a natural with a primality witness, two integer coefficients, a positive integer scale represented by a natural, and the resulting elements of the quadratic p-adic order.",
+    "nonvacuity": "Take p=7, T=0 and N=1. The discriminant −4 reduces to the nonsquare 3 modulo 7. Then k=1 gives a block of 48 units, including the element represented by (1,1).",
+    "preparer": "site-publication-23eda0cd7df5693c8caecfa2d33bb29173b5a1e8",
+    "reviewer": "site-review-h9H7HNRq-FFmfZ3u64TIiCX_8JLbzq1GU1RIM17qp2Q",
+    "source_sha256": "c2c9eb65389bdb1a27580f615f04e5faa105561e6a0698ccec3b73f594d7f2d4",
+    "target_digest": "baafc2ebaa272dd954946d015d56f011b80bddafc727de1c046dd585735a6861"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kevin Calderon"
+    ],
+    "locator": "§6.1, Conjecture 6.3, printed and PDF p. 19. Equations (6.1), (6.3), and the definition of the positive block are on p. 18.",
+    "path": "README.md",
+    "prior_credit": "Calderon posed the general-order statement as Conjecture 6.3 and proved the Gaussian case in Lemma 3.1. TrureTuring records CalderonReciprocalMoments.result as a proof of both bounds for all admissible parameters.",
+    "revision": "23eda0cd7df5693c8caecfa2d33bb29173b5a1e8",
+    "sha256": "c2c9eb65389bdb1a27580f615f04e5faa105561e6a0698ccec3b73f594d7f2d4"
+  },
+  "source_digest": "c2c9eb65389bdb1a27580f615f04e5faa105561e6a0698ccec3b73f594d7f2d4",
+  "sources": {
+    "README.md": {
+      "sha256": "c2c9eb65389bdb1a27580f615f04e5faa105561e6a0698ccec3b73f594d7f2d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Algebra.GroupWithZero.Units.Basic\nimport Mathlib.Data.Finset.Prod\nimport Mathlib.NumberTheory.LegendreSymbol.Basic\nimport Mathlib.NumberTheory.Padics.PadicIntegers\nimport Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.RingTheory.AdjoinRoot\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The local order obtained by adjoining a root of X² − TX + N to ℤ_[p]. -/\nabbrev calderonMomentRing (p : ℕ) [Fact p.Prime] (T N : ℤ) :=\n  AdjoinRoot (X ^ 2 - C (T : ℤ_[p]) * X + C (N : ℤ_[p]))\n\nnoncomputable def calderonMomentElement (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (x y : ℕ) : calderonMomentRing p T N :=\n  (x : calderonMomentRing p T N) + (y : calderonMomentRing p T N) *\n    AdjoinRoot.root (X ^ 2 - C (T : ℤ_[p]) * X + C (N : ℤ_[p]))\n\n/-- The discriminant and prime conditions in (6.1) and (6.3). -/\ndef calderonMomentAdmissible (p : ℕ) [Fact p.Prime] (T N : ℤ) : Prop :=\n  5 < p ∧ T ^ 2 - 4 * N < 0 ∧\n    ¬ (p : ℤ) ∣ T ^ 2 - 4 * N ∧ legendreSym p (T ^ 2 - 4 * N) = -1\n\n/-- Both coordinate intervals include the upper endpoint p^k. -/\nnoncomputable def calderonMomentUnits (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (k : ℕ) : Finset (calderonMomentRing p T N) := by\n  classical\n  exact ((Finset.Icc 1 (p ^ k) ×ˢ Finset.Icc 1 (p ^ k)).filter\n    (fun z => ¬ (p ∣ z.1 ∧ p ∣ z.2))).image\n      (fun z => calderonMomentElement p T N z.1 z.2)\n\n/-- For a unit z, Ring.inverse z gives the ring value of its inverse unit. -/\nnoncomputable def calderonMomentH1 (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (k : ℕ) : calderonMomentRing p T N :=\n  ∑ z ∈ calderonMomentUnits p T N k, Ring.inverse z\n\nnoncomputable def calderonMomentH2 (p : ℕ) [Fact p.Prime] (T N : ℤ)\n    (k : ℕ) : calderonMomentRing p T N :=\n  ∑ z ∈ calderonMomentUnits p T N k, (Ring.inverse z) ^ 2\n\n/-- Kevin Calderon, arXiv:2608.00347v1, Conjecture 6.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (hp : Fact p.Prime) (T N : ℤ),\n    @calderonMomentAdmissible p hp T N → ∀ k : ℕ, 1 ≤ k →\n      @calderonMomentH1 p hp T N k ∈ Ideal.span {((p : @calderonMomentRing p hp T N) ^ (2 * k))} ∧\n      @calderonMomentH2 p hp T N k ∈ Ideal.span {((p : @calderonMomentRing p hp T N) ^ k)}\n",
+    "state": "preparing",
+    "target_digest": "baafc2ebaa272dd954946d015d56f011b80bddafc727de1c046dd585735a6861"
+  },
+  "target_id": "proposition"
+}
